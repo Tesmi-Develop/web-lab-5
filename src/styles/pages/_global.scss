@@ -1,0 +1,36 @@
+@use '../abstracts/vars/_global-vars' as vars;
+@use '../abstracts/mixins';
+
+.page {
+    @include mixins.flex-column(vars.$page-gap);
+
+    &__content {
+        @include mixins.flex-column(vars.$page-gap);
+
+        width: vars.$content-width;
+        max-width: vars.$content-max-width;
+        margin-inline: auto;
+    }
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    background-color: vars.$surface-dark;
+
+    &__link {
+        display: flex;
+        padding: 20px 15px;
+        color: vars.$text-light;
+        text-decoration: none;
+        border-right: 1px solid vars.$divider-color;
+
+        &:last-child {
+            border-right: none;
+        }
+
+        &--active {
+            background-color: vars.$accent-color;
+        }
+    }
+}

@@ -1,0 +1,11 @@
+extends template
+
+block nav
+    nav.menu
+        +createMenu(pages, 1)
+
+block content
+    include ../components/chiron/chiron_data.pug
+    include ../components/chiron/chiron_mixin.pug
+    .chiron
+        +createChiron(chironItem)

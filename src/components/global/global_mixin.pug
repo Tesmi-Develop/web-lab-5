@@ -1,0 +1,6 @@
+mixin createMenu(pages, selectedKey)
+    each page, key in pages
+        if selectedKey == key
+            a.menu__link(href=page.link, class="menu__link--active")=page.title
+        else
+            a.menu__link(href=page.link)=page.title

@@ -1,0 +1,16 @@
+extends template
+
+block nav
+    nav.menu
+        +createMenu(pages, 0)
+
+block content
+    include ../components/index/index_data.pug
+    include ../components/index/index_mixin.pug
+
+    .gallery
+        +createGallery(galleryItems)
+    .cars
+        +createCars(carsItems)
+    .showcase
+        +createShowcase(showcaseItems)

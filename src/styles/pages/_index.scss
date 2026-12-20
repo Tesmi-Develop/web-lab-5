@@ -1,0 +1,153 @@
+@use '../abstracts/vars/_global-vars' as global-vars;
+@use '../abstracts/vars/_index-vars' as vars;
+@use '../abstracts/mixins';
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, vars.$gallery-row-height);
+    gap: vars.$gallery-gap;
+
+    @media (width <= global-vars.$md) {
+        @include mixins.flex-column(global-vars.$page-gap);
+    }
+
+    &__item {
+        &--left-side {
+            grid-row: 1 / span 2;
+        }
+
+        &--right-side {
+            grid-row: 1 / span 2;
+            grid-column: 4;
+        }
+
+        &--bottom {
+            grid-row: 2;
+            grid-column: 2 / span 2;
+        }
+    }
+
+    &__img {
+        @include mixins.cover-media();
+    }
+}
+
+.cars {
+    display: flex;
+    justify-content: space-around;
+
+    @media (width <= global-vars.$md) {
+        @include mixins.flex-column(global-vars.$page-gap);
+    }
+
+    &__item {
+        @include mixins.flex-column(vars.$car-card-gap);
+        align-items: center;
+    }
+
+    &__image {
+        width: vars.$car-image-size;
+        height: vars.$car-image-size;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    &__img {
+        @include mixins.cover-media();
+    }
+
+    &__title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: bold;
+        color: vars.$car-title-color;
+    }
+
+    &__text {
+        margin: 0;
+        font-size: 14px;
+        color: vars.$car-text-color;
+    }
+
+    &__button {
+        padding: 3px 16px;
+        color: vars.$button-text-color;
+        background-color: vars.$button-bg;
+        border: 1px solid vars.$button-border-color;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+}
+
+.showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: vars.$showcase-gap;
+
+    @media (width <= global-vars.$xl) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (width <= global-vars.$md) {
+        grid-template-columns: 1fr;
+    }
+
+    &__item {
+        display: flex;
+        gap: vars.$showcase-card-gap;
+
+        &--right {
+            flex-direction: row-reverse;
+        }
+    }
+
+    &__media {
+        flex: 0 0 38%;
+    }
+
+    &__img {
+        @include mixins.cover-media();
+    }
+
+    &__body {
+        @include mixins.flex-column(vars.$showcase-card-body-gap);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: vars.$showcase-title-size;
+        font-weight: bold;
+
+        &--center {
+            text-align: center;
+        }
+
+        &--right {
+            text-align: right;
+        }
+    }
+
+    &__desc {
+        margin: 0;
+        flex-grow: 1;
+    }
+
+    &__link {
+        align-self: flex-end;
+        color: vars.$showcase-link-color;
+        text-decoration: none;
+
+        &--start {
+            align-self: flex-start;
+        }
+    }
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    background-color: global-vars.$surface-dark;
+    color: global-vars.$text-light;
+}

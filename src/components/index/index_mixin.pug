@@ -1,0 +1,60 @@
+mixin createGallery(items)
+    each item in items
+        if item.position
+            .gallery__item(class=`gallery__item--${item.position}`)
+                img.gallery__img(src=item.src, alt=item.alt)
+        else
+            .gallery__item
+                img.gallery__img(src=item.src, alt=item.alt)
+
+mixin createCars(items)
+    each item in items
+        .cars__item
+            .cars__image
+                img.cars__img(src=item.image.src, alt=item.image.alt)
+            h3.cars__title=item.title
+            p.cars__text=item.brand
+            a.cars__button(href= item.button.href)=item.button.text
+
+mixin createShowcase(items)
+    each item in items
+        +showcaseCard(item)
+
+mixin showcaseCard(item)
+    if item.variant == 1
+        +showcaseCardMedia(item, "right")
+    else if item.variant == 2
+        +showcaseCardMedia(item, "left")
+    else
+        +showcaseCardTextOnly(item)
+
+mixin showcaseCardTextOnly(item)
+    article.showcase__item
+        .showcase__body
+            h3.showcase__title.showcase__title--center= item.title
+            p.showcase__desc= item.description
+            +showcaseLink(item.buttonLink, "end")
+
+mixin showcaseCardMedia(item, mediaSide)
+    if mediaSide === "right"
+        article.showcase__item.showcase__item--right
+            .showcase__media
+                img.showcase__img(src=item.image.src, alt=item.image.alt)
+            .showcase__body
+                h3.showcase__title.showcase__title--right=item.title
+                p.showcase__desc= item.description
+                +showcaseLink(item.buttonLink, "end")
+    else
+        article.showcase__item
+            .showcase__media
+                img.showcase__img(src=item.image.src, alt=item.image.alt)
+            .showcase__body
+                h3.showcase__title=item.title
+                p.showcase__desc=item.description
+                +showcaseLink(item.buttonLink, "start")
+
+mixin showcaseLink(buttonLink, align)
+    if align == "start"
+        a.showcase__link.showcase__link--start(href=buttonLink.href)=buttonLink.text
+    else
+        a.showcase__link.showcase__link--end(href=buttonLink.href)=buttonLink.text
