@@ -1,0 +1,16 @@
+mixin createCarHeader(car)
+    .car__header
+        h1.car__title= car.title
+        img.car__img(src=car.src, alt=car.alt)
+
+mixin createCarBody(car)
+    .car__body
+        p.car__description= car.description
+        .car__specs
+            each param in car.params
+                +createCarParam(param)
+
+mixin createCarParam(param)
+    .car__param
+        h1.car__param-title= param.name
+        h2.car__param-value= param.value

@@ -1,0 +1,60 @@
+@use '../abstracts/vars/global-vars' as global-vars;
+@use '../abstracts/vars/car-vars' as vars;
+@use '../abstracts/mixins';
+
+.car {
+    &__header {
+        @include mixins.flex-column(vars.$car-gap);
+        align-items: center;
+    }
+
+    &__title {
+        margin: 0;
+        text-align: center;
+    }
+
+    &__img {
+        @include mixins.cover-media();
+        max-width: vars.$car-width;
+    }
+
+    &__body {
+        @include mixins.flex-column(vars.$car-gap);
+        max-width: vars.$car-body-max-width;
+        margin-inline: auto;
+    }
+
+    &__description {
+        margin: 0;
+        font-size: vars.$car-description-size;
+        text-align: justify;
+    }
+
+    &__specs {
+        display: grid;
+        grid-template-columns: repeat(vars.$car-specs-columns, 1fr);
+        gap: vars.$car-gap;
+
+        @media (width <= global-vars.$md) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__param {
+        @include mixins.flex-column(vars.$car-param-gap);
+        align-items: center;
+        padding: vars.$car-param-padding;
+        background-color: vars.$car-param-bg;
+
+        &-title {
+            margin: 0;
+            color: vars.$car-param-title-color;
+            font-size: clamp(18px, 1.3vw, vars.$car-param-title-size);
+        }
+
+        &-value {
+            margin: 0;
+            font-size: vars.$car-param-value-size;
+        }
+    }
+}

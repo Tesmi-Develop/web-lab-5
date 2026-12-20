@@ -2,13 +2,14 @@ block indexVariables
     -
         const galleryItems = [
             {
-                src: require("../images/Aston_Martin_Valkyrie.png"),
-                alt: "Valkyrie",
+                src: require("../images/Bugatti_Chiron_Super_Sport.jpg"),
+                alt: "Chiron Super Sport",
+                link: "car.html",
                 position: "left-side",
             },
             {
-                src: require("../images/Bugatti_Chiron_Super_Sport.jpg"),
-                alt: "Chiron Super Sport",
+                src: require("../images/Aston_Martin_Valkyrie.png"),
+                alt: "Valkyrie",
             },
             {
                 src: require("../images/Koenigsegg_Jesko_Absolut.jpg"),
@@ -27,6 +28,12 @@ block indexVariables
         ];
     
     -
+        const defaultMoreButton = {
+            href: "index.html",
+            text: "Подробнее»",
+        };
+        
+    -
         const carsItems = [
             {
                 image: {
@@ -35,10 +42,7 @@ block indexVariables
                 },
                 title: "Jesko Absolut",
                 brand: "Koenigsegg",
-                button: {
-                    href: "index.html",
-                    text: "Подробнее»",
-                },
+                button: defaultMoreButton
             },
             {
                 image: {
@@ -47,10 +51,7 @@ block indexVariables
                 },
                 title: "Valkyrie",
                 brand: "Aston Martin",
-                button: {
-                    href: "index.html",
-                    text: "Подробнее»",
-                },
+                button: defaultMoreButton
             },
             {
                 image: {
@@ -59,10 +60,7 @@ block indexVariables
                 },
                 title: "Chiron Super Sport",
                 brand: "Bugatti",
-                button: {
-                    href: "index.html",
-                    text: "Подробнее»",
-                },
+                button: defaultMoreButton
             },
         ];
     
@@ -72,19 +70,13 @@ block indexVariables
                 variant: 0,
                 title: "Rimac Nevera",
                 description: "Электрический гиперкар нового поколения из Хорватии. Четыре независимых электромотора суммарно выдают 1914 л.с., обеспечивая молниеносный разгон до 100 км/ч всего за 1.81 секунды.",
-                buttonLink: {
-                    href: "index.html",
-                    text: "Подробнее»"
-                }
+                buttonLink: defaultMoreButton
             },
             {
                 variant: 1,
                 title: "Lamborghini Revuelto",
                 description: "Первый гибридный гиперкар сочетает в себе атмосферный V12 объемом 6.5 литра и три электродвигателя, обеспечивая разгон до 100 км/ч за 2.5 секунды.",
-                buttonLink: {
-                    href: "index.html",
-                    text: "Подробнее»"
-                },
+                buttonLink: defaultMoreButton,
                 image: {
                     src: require("../images/Lamborghini_Revuelto.png"),
                     alt: "Lamborghini_Revuelto"
@@ -94,10 +86,7 @@ block indexVariables
                 variant: 2,
                 title: "Ferrari SF90 Stradale",
                 description: "Турбированный V8 в связке с тремя электромоторами выжимает 1000 л.с., разгоняя автомобиль до сотни всего за 2.5 секунды.",
-                buttonLink: {
-                    href: "index.html",
-                    text: "Подробнее»"
-                },
+                buttonLink: defaultMoreButton,
                 image: {
                     src: require("../images/Ferrari_SF90_Stradale.png"),
                     alt: "Ferrari_SF90_Stradale"
@@ -107,10 +96,7 @@ block indexVariables
                 variant: 1,
                 title: "Porsche 911 GT3 RS",
                 description: "Обладает активной аэродинамикой с системой DRS, атмосферным 4-литровым оппозитным мотором и феноменальной управляемостью.",
-                buttonLink: {
-                    href: "index.html",
-                    text: "Подробнее»"
-                },
+                buttonLink: defaultMoreButton,
                 image: {
                     src: require("../images/Porsche_911_GT3_RS.png"),
                     alt: "Porsche_911_GT3_RS"
@@ -120,19 +106,13 @@ block indexVariables
                 variant: 0,
                 title: "Hennessey Venom F5",
                 description: "Американский гиперкар, спроектированный с одной главной целью — преодолеть рубеж скорости в 500 км/ч. Оснащен 6.6-литровым двигателем V8 с двойным турбонаддувом «Fury», выдающим 1817 лошадиных сил.",
-                buttonLink: {
-                    href: "index.html",
-                    text: "Подробнее»"
-                }
+                buttonLink: defaultMoreButton
             },
             {
                 variant: 2,
                 title: "Mercedes AMG ONE",
                 description: "Гибридная установка объединяет 1.6-литровый турбомотор и четыре электромотора, суммарно развивая 1049 л.с.",
-                buttonLink: {
-                    href: "index.html",
-                    text: "Подробнее»"
-                },
+                buttonLink: defaultMoreButton,
                 image: {
                     src: require("../images/Mercedes_AMG_ONE.png"),
                     alt: "Mercedes_AMG_ONE"
@@ -142,10 +122,7 @@ block indexVariables
                 variant: 2,
                 title: "Koenigsegg Jesko Absolut",
                 description: "Шведский гиперкар оснащен 5,0-литровым двигателем V8 с двойным турбонаддувом, развивающим до 1600 лошадиных сил на топливе E85.",
-                buttonLink: {
-                    href: "index.html",
-                    text: "Подробнее»"
-                },
+                buttonLink: defaultMoreButton,
                 image: {
                     src: require("../images/Koenigsegg_Jesko_Absolut.jpg"),
                     alt: "Koenigsegg Jesko Absolut"
@@ -155,18 +132,12 @@ block indexVariables
                 variant: 0,
                 title: "Aston Martin Valkyrie",
                 description: "Оснащен атмосферным двигателем V12 объемом 6.5 литра и продвинутой аэродинамикой, создающей колоссальную прижимную силу.",
-                buttonLink: {
-                    href: "index.html",
-                    text: "Подробнее»"
-                }
+                buttonLink: defaultMoreButton
             },
             {
                 variant: 0,
                 title: "McLaren Speedtail",
                 description: "Гибридная установка мощностью 1070 л.с. и обтекаемый аэродинамичный каплевидный кузов позволяют ему развивать скорость до 403 км/ч.",
-                buttonLink: {
-                    href: "index.html",
-                    text: "Подробнее»"
-                }
+                buttonLink: defaultMoreButton
             }
         ];

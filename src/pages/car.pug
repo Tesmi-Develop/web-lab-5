@@ -1,0 +1,12 @@
+extends template
+
+block nav
+    nav.menu
+        +createMenu(pages, 1)
+
+block content
+    include ../components/car/car_data.pug
+    include ../components/car/car_mixin.pug
+    
+    +createCarHeader(carItem)
+    +createCarBody(carItem)
