@@ -1,0 +1,79 @@
+@use '../abstracts/vars/global-vars' as global-vars;
+@use '../abstracts/vars/fast-cars-vars' as vars;
+@use '../abstracts/mixins';
+
+.sort {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 18px 22px;
+    background-color: #f2f2f2;
+
+    &__title {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 14px;
+    }
+
+    &__levels {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+
+        @media (width <= global-vars.$md) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__level {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    &__label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    &__select {
+        padding: 5px;
+    }
+
+    &__checkbox-label {
+        display: flex;
+        align-items: center;
+    }
+
+    &__submit {
+        align-self: flex-start;
+        padding: 8px 18px;
+        color: #ffffff;
+        background-color: #22352f;
+    }
+}
+
+.carTable {
+    margin-inline: auto;
+
+    &__head {
+        background-color: #f2f2f2;
+    }
+
+    &__row {
+        &:hover {
+            background-color: #f8f9fa;
+        }
+    }
+
+    &__cell {
+        padding: 10px 14px;
+    }
+}

@@ -1,0 +1,38 @@
+mixin createSort(sort)
+    details.sort(open)
+        summary.sort__title= sort.title
+        form.sort__form
+            .sort__levels
+                each label, index in sort.levels
+                    - const levelNumber = index + 1
+                    .sort__level
+                        label.sort__label
+                            span.sort__level-text= `${label}:`
+                            select.sort__select(id=`sort_${levelNumber}`, name=`sort_${levelNumber}`)
+                                each opt, optIndex in sort.options
+                                    option(value=optIndex)= opt
+                        label.sort__checkbox-label
+                            input.sort__checkbox(id=`desc_${levelNumber}`, type="checkbox", name=`desc_${levelNumber}`)
+                            span.sort__checkbox-text= sort.descLabel
+            button.sort__submit(id="sort", type="button")= sort.submitLabel
+            
+mixin createTable(carTable)
+    .carTable
+        table.carTable__grid(border="1", cellspacing="0", cellpadding="2")
+            thead.carTable__head
+                tr.carTable__row
+                    each header in carTable.headers
+                        th.carTable__cell.carTable__cell--head= header
+            tbody.carTable__body
+                each car in carTable.rows
+                    +createTableRow(car)
+
+mixin createTableRow(car)
+    tr.carTable__row
+        td.carTable__cell= car.name
+        td.carTable__cell= car.type
+        td.carTable__cell= car.country
+        td.carTable__cell= car.city
+        td.carTable__cell= car.year
+        td.carTable__cell= car.length
+        td.carTable__cell= car.hp
