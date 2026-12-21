@@ -1,21 +1,63 @@
+mixin createChart(chart)
+    details.chart(open)
+        summary.chart__title= chart.title
+        form.chart__form
+            p.chart__heading= chart.ox.title
+            each option in chart.ox.options
+                label.chart__label
+                    input.chart__radio(id=option.id, type="radio", name="ox", value=option.label)
+                    | #{option.label}
+            p.chart__heading= chart.oy.title
+            each option in chart.oy.options
+                label.chart__label
+                    input.chart__checkbox(id=option.id, type="checkbox", name="oy", value=option.label)
+                    | #{option.label}
+            p.chart__actions
+                button.chart__submit(id="build-chart", type="button")= chart.submitLabel
+        p.chart__placeholder= chart.placeholder
+
+mixin createFilter(filter)
+    details.filter(open)
+        summary.filter__title= filter.title
+        form.filter__form
+            each field, index in filter.fields
+                p.filter__row
+                    label.filter__label
+                        | #{field}:
+                        input.filter__input(id=`filter_field_${index}`, type="text", name=`field_${index}`)
+            each range in filter.ranges
+                p.filter__row
+                    span.filter__label= `${range.label}:`
+                    label.filter__range
+                        | от
+                        input.filter__input(id=range.fromId, type="text", name=range.fromId)
+                    label.filter__range
+                        | до
+                        input.filter__input(id=range.toId, type="text", name=range.toId)
+            p.filter__actions
+                button.filter__submit(id="find", type="button")= filter.submitLabel
+
 mixin createSort(sort)
     details.sort(open)
         summary.sort__title= sort.title
         form.sort__form
             .sort__levels
                 each label, index in sort.levels
-                    - const levelNumber = index + 1
-                    .sort__level
-                        label.sort__label
-                            span.sort__level-text= `${label}:`
-                            select.sort__select(id=`sort_${levelNumber}`, name=`sort_${levelNumber}`)
-                                each opt, optIndex in sort.options
-                                    option(value=optIndex)= opt
-                        label.sort__checkbox-label
-                            input.sort__checkbox(id=`desc_${levelNumber}`, type="checkbox", name=`desc_${levelNumber}`)
-                            span.sort__checkbox-text= sort.descLabel
-            button.sort__submit(id="sort", type="button")= sort.submitLabel
-            
+                    +createSortLevel(label, sort.options, sort.descLabel)
+            button.sort__submit(type="button")= sort.submitLabel
+
+mixin createSortLevel(label, options, descLabel)
+    .sort__level
+        label.sort__label
+            | #{label}:
+            select.sort__select
+                each opt, optIndex in options
+                    option(value=optIndex)= opt
+        label.sort__checkbox-label
+            input.sort__checkbox(type="checkbox")
+            span.sort__checkbox-text= descLabel
+
+
 mixin createTable(carTable)
     .carTable
         table.carTable__grid(border="1", cellspacing="0", cellpadding="2")
@@ -29,10 +71,5 @@ mixin createTable(carTable)
 
 mixin createTableRow(car)
     tr.carTable__row
-        td.carTable__cell= car.name
-        td.carTable__cell= car.type
-        td.carTable__cell= car.country
-        td.carTable__cell= car.city
-        td.carTable__cell= car.year
-        td.carTable__cell= car.length
-        td.carTable__cell= car.hp
+        each value in Object.values(car)
+            td.carTable__cell= value

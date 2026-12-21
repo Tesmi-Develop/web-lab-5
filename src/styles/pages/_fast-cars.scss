@@ -2,32 +2,142 @@
 @use '../abstracts/vars/fast-cars-vars' as vars;
 @use '../abstracts/mixins';
 
-.sort {
+%catalog-card {
+    @include mixins.flex-column(8px);
+
+    width: 100%;
     max-width: 1200px;
     margin-inline: auto;
     padding: 18px 22px;
     background-color: #f2f2f2;
+    box-sizing: border-box;
+}
+
+%catalog-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+%catalog-form {
+    @include mixins.flex-column(16px);
+}
+
+%catalog-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+%catalog-submit {
+    align-self: flex-start;
+    padding: 8px 18px;
+    color: #ffffff;
+    background-color: #22352f;
+}
+
+.chart {
+    @extend %catalog-card;
 
     &__title {
-        font-size: 20px;
-        font-weight: bold;
+        @extend %catalog-title;
     }
 
     &__form {
+        @extend %catalog-form;
+    }
+
+    &__group {
+        @include mixins.flex-column(8px);
+    }
+
+    &__legend {
+        margin-bottom: 4px;
+        font-weight: bold;
+    }
+
+    &__label {
+        @extend %catalog-label;
+    }
+
+    &__radio {
+        margin: 0;
+    }
+    
+    &__checkbox {
+        margin: 0;
+    }
+
+    &__actions {
+        margin: 0;
+    }
+
+    &__submit {
+        @extend %catalog-submit;
+    }
+
+    &__placeholder {
+        margin: 0;
+    }
+}
+
+.filter {
+    @extend %catalog-card;
+
+    &__title {
+        @extend %catalog-title;
+    }
+
+    &__form {
+        @extend %catalog-form;
+    }
+
+    &__row {
         display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin-top: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+    }
+
+    &__label {
+        @extend %catalog-label;
+    }
+
+    &__range {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+    }
+
+    &__input {
+        padding: 5px 8px;
+        box-sizing: border-box;
+    }
+
+    &__actions {
+        margin: 0;
+    }
+
+    &__submit {
+        @extend %catalog-submit;
+    }
+}
+
+.sort {
+    @extend %catalog-card;
+
+    &__title {
+        @extend %catalog-title;
+    }
+
+    &__form {
+        @extend %catalog-form;
     }
 
     &__levels {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-
-        @media (width <= global-vars.$md) {
-            grid-template-columns: 1fr;
-        }
+        @include mixins.flex-column(8px);
     }
 
     &__level {
@@ -37,10 +147,7 @@
     }
 
     &__label {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 14px;
+        @extend %catalog-label;
     }
 
     &__select {
@@ -53,10 +160,7 @@
     }
 
     &__submit {
-        align-self: flex-start;
-        padding: 8px 18px;
-        color: #ffffff;
-        background-color: #22352f;
+        @extend %catalog-submit;
     }
 }
 
