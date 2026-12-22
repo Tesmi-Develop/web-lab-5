@@ -22,17 +22,14 @@ mixin createFilter(filter)
         form.filter__form
             each field, index in filter.fields
                 p.filter__row
-                    label.filter__label
-                        | #{field}:
+                    label.filter__label #{field}:
                         input.filter__input(id=`filter_field_${index}`, type="text", name=`field_${index}`)
             each range in filter.ranges
                 p.filter__row
                     span.filter__label= `${range.label}:`
-                    label.filter__range
-                        | от
+                    label.filter__range от
                         input.filter__input(id=range.fromId, type="text", name=range.fromId)
-                    label.filter__range
-                        | до
+                    label.filter__range до
                         input.filter__input(id=range.toId, type="text", name=range.toId)
             p.filter__actions
                 button.filter__submit(id="find", type="button")= filter.submitLabel
@@ -48,8 +45,7 @@ mixin createSort(sort)
 
 mixin createSortLevel(label, options, descLabel)
     .sort__level
-        label.sort__label
-            | #{label}:
+        label.sort__label #{label}:
             select.sort__select
                 each opt, optIndex in options
                     option(value=optIndex)= opt

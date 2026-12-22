@@ -1,39 +1,37 @@
-@use '../abstracts/vars/global-vars' as global-vars;
 @use '../abstracts/vars/fast-cars-vars' as vars;
 @use '../abstracts/mixins';
 
 %catalog-card {
-    @include mixins.flex-column(8px);
+    @include mixins.flex-column(vars.$catalog-card-gap);
 
     width: 100%;
-    max-width: 1200px;
+    max-width: vars.$catalog-max-width;
     margin-inline: auto;
-    padding: 18px 22px;
-    background-color: #f2f2f2;
-    box-sizing: border-box;
+    padding: vars.$catalog-card-padding;
+    background-color: vars.$catalog-surface-bg;
 }
 
 %catalog-title {
-    font-size: 20px;
+    font-size: vars.$catalog-title-size;
     font-weight: bold;
 }
 
 %catalog-form {
-    @include mixins.flex-column(16px);
+    @include mixins.flex-column(vars.$catalog-form-gap);
 }
 
 %catalog-label {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 14px;
+    gap: vars.$catalog-control-gap;
+    font-size: vars.$catalog-text-size;
 }
 
 %catalog-submit {
     align-self: flex-start;
-    padding: 8px 18px;
-    color: #ffffff;
-    background-color: #22352f;
+    padding: vars.$catalog-submit-padding;
+    color: vars.$catalog-submit-color;
+    background-color: vars.$catalog-submit-bg;
 }
 
 .chart {
@@ -48,7 +46,7 @@
     }
 
     &__group {
-        @include mixins.flex-column(8px);
+        @include mixins.flex-column(vars.$catalog-card-gap);
     }
 
     &__legend {
@@ -61,15 +59,15 @@
     }
 
     &__radio {
-        margin: 0;
+        @include mixins.clear-margin();
     }
-    
+
     &__checkbox {
-        margin: 0;
+        @include mixins.clear-margin();
     }
 
     &__actions {
-        margin: 0;
+        @include mixins.clear-margin();
     }
 
     &__submit {
@@ -77,7 +75,7 @@
     }
 
     &__placeholder {
-        margin: 0;
+        @include mixins.clear-margin();
     }
 }
 
@@ -96,8 +94,8 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 12px;
-        margin: 0;
+        gap: vars.$catalog-filter-row-gap;
+        @include mixins.clear-margin();
     }
 
     &__label {
@@ -107,17 +105,17 @@
     &__range {
         display: flex;
         align-items: center;
-        gap: 6px;
-        font-size: 14px;
+        gap: vars.$catalog-filter-range-gap;
+        font-size: vars.$catalog-text-size;
     }
 
     &__input {
-        padding: 5px 8px;
+        padding: vars.$catalog-filter-input-padding;
         box-sizing: border-box;
     }
 
     &__actions {
-        margin: 0;
+        @include mixins.clear-margin();
     }
 
     &__submit {
@@ -137,13 +135,13 @@
     }
 
     &__levels {
-        @include mixins.flex-column(8px);
+        @include mixins.flex-column(vars.$catalog-card-gap);
     }
 
     &__level {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: vars.$catalog-control-gap;
     }
 
     &__label {
@@ -151,7 +149,7 @@
     }
 
     &__select {
-        padding: 5px;
+        padding: vars.$catalog-sort-select-padding;
     }
 
     &__checkbox-label {
@@ -168,16 +166,16 @@
     margin-inline: auto;
 
     &__head {
-        background-color: #f2f2f2;
+        background-color: vars.$catalog-surface-bg;
     }
 
     &__row {
         &:hover {
-            background-color: #f8f9fa;
+            background-color: vars.$catalog-surface-hover-bg;
         }
     }
 
     &__cell {
-        padding: 10px 14px;
+        padding: vars.$catalog-table-cell-padding;
     }
 }
