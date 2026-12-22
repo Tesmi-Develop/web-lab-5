@@ -21,9 +21,9 @@ mixin createCars(items)
 mixin createShowcase(items)
     .showcase
         each item in items
-            if item.variant == 1
+            if item.variant === 1
                 +showcaseCardMedia(item, "right")
-            else if item.variant == 2
+            else if item.variant === 2
                 +showcaseCardMedia(item, "left")
             else
                 +showcaseCardTextOnly(item)
@@ -54,7 +54,7 @@ mixin showcaseCardMedia(item, mediaSide)
                 +showcaseLink(item.buttonLink, "start")
 
 mixin showcaseLink(buttonLink, align)
-    if align == "start"
+    if align === "start"
         a.showcase__link.showcase__link--start(href= buttonLink.href)= buttonLink.text
     else
         a.showcase__link.showcase__link--end(href= buttonLink.href)= buttonLink.text
