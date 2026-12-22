@@ -51,6 +51,10 @@
         height: vars.$car-image-size;
         border-radius: 50%;
         overflow: hidden;
+
+        &:hover {
+            outline: 2px solid vars.$button-border-color;
+        }
     }
 
     &__img {
@@ -77,6 +81,11 @@
         border: 1px solid vars.$button-border-color;
         border-radius: 6px;
         text-decoration: none;
+
+        &:hover {
+            background-color: vars.$button-text-color;
+            color: vars.$button-bg;
+        }
     }
 }
 
@@ -104,6 +113,10 @@
 
     &__media {
         flex: 0 0 38%;
+
+        &:hover {
+            outline: 2px solid vars.$showcase-link-color;
+        }
     }
 
     &__img {
@@ -140,6 +153,10 @@
 
         &--start {
             align-self: flex-start;
+        }
+
+        &:hover {
+            text-decoration: underline;
         }
     }
 }

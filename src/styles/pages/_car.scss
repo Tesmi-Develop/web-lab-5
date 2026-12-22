@@ -16,6 +16,10 @@
     &__img {
         @include mixins.cover-media();
         max-width: vars.$car-width;
+
+        &:hover {
+            outline: 2px solid vars.$car-param-title-color;
+        }
     }
 
     &__body {
@@ -45,6 +49,10 @@
         align-items: center;
         padding: vars.$car-param-padding;
         background-color: vars.$car-param-bg;
+
+        &:hover {
+            outline: 1px solid vars.$car-param-title-color;
+        }
 
         &-title {
             margin: 0;
