@@ -1,29 +1,32 @@
 mixin createGallery(items)
-    each item in items
-        .gallery__item(class=`gallery__item--${item.position ? item.position : ''}`)
-            if item.link
-                a.gallery__link(href= item.link)
+    .gallery
+        each item in items
+            .gallery__item(class=`gallery__item--${item.position ? item.position : ''}`)
+                if item.link
+                    a.gallery__link(href= item.link)
+                        img.gallery__img(src= item.src, alt= item.alt)
+                else
                     img.gallery__img(src= item.src, alt= item.alt)
-            else
-                img.gallery__img(src= item.src, alt= item.alt)
 
 mixin createCars(items)
-    each item in items
-        .cars__item
-            .cars__image
-                img.cars__img(src= item.image.src, alt= item.image.alt)
-            h3.cars__title= item.title
-            p.cars__text= item.brand
-            a.cars__button(href= item.button.href)= item.button.text
+    .cars
+        each item in items
+            .cars__item
+                .cars__image
+                    img.cars__img(src= item.image.src, alt= item.image.alt)
+                h3.cars__title= item.title
+                p.cars__text= item.brand
+                a.cars__button(href= item.button.href)= item.button.text
 
 mixin createShowcase(items)
-    each item in items
-        if item.variant == 1
-            +showcaseCardMedia(item, "right")
-        else if item.variant == 2
-            +showcaseCardMedia(item, "left")
-        else
-            +showcaseCardTextOnly(item)
+    .showcase
+        each item in items
+            if item.variant == 1
+                +showcaseCardMedia(item, "right")
+            else if item.variant == 2
+                +showcaseCardMedia(item, "left")
+            else
+                +showcaseCardTextOnly(item)
     
 mixin showcaseCardTextOnly(item)
     article.showcase__item

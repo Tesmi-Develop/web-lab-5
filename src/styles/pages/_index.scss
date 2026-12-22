@@ -62,14 +62,14 @@
     }
 
     &__title {
-        margin: 0;
+        @include mixins.clear-margin();
         font-size: 16px;
         font-weight: bold;
         color: vars.$car-title-color;
     }
 
     &__text {
-        margin: 0;
+        @include mixins.clear-margin();
         font-size: 14px;
         color: vars.$car-text-color;
     }
@@ -128,7 +128,7 @@
     }
 
     &__title {
-        margin: 0;
+        @include mixins.clear-margin();
         font-size: vars.$showcase-title-size;
         font-weight: bold;
 
@@ -142,7 +142,7 @@
     }
 
     &__desc {
-        margin: 0;
+        @include mixins.clear-margin();
         flex-grow: 1;
     }
 
