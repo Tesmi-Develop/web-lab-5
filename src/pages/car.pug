@@ -8,5 +8,6 @@ block content
     include ../components/car/car-data.pug
     include ../components/car/car-mixins.pug
     
-    +createCarHeader(carItem)
-    +createCarBody(carItem)
+    .car
+        +createCarHeader(carItem)
+        +createCarBody(carItem)

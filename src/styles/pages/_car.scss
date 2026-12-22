@@ -3,6 +3,8 @@
 @use '../abstracts/mixins';
 
 .car {
+    @include mixins.flex-column(vars.$car-gap);
+    
     &__header {
         @include mixins.flex-column(vars.$car-gap);
         align-items: center;
@@ -18,7 +20,7 @@
         max-width: vars.$car-width;
 
         &:hover {
-            outline: 2px solid vars.$car-param-title-color;
+            outline: 2px solid vars.$car-spec-title-color;
         }
     }
 
@@ -43,26 +45,26 @@
             grid-template-columns: 1fr;
         }
     }
+}
 
-    &__param {
-        @include mixins.flex-column(vars.$car-param-gap);
-        align-items: center;
-        padding: vars.$car-param-padding;
-        background-color: vars.$car-param-bg;
+.spec {
+    @include mixins.flex-column(vars.$car-spec-gap);
+    align-items: center;
+    padding: vars.$car-spec-padding;
+    background-color: vars.$car-spec-bg;
 
-        &:hover {
-            outline: 1px solid vars.$car-param-title-color;
-        }
+    &:hover {
+        outline: 1px solid vars.$car-spec-title-color;
+    }
 
-        &-title {
-            margin: 0;
-            color: vars.$car-param-title-color;
-            font-size: clamp(18px, 1.3vw, vars.$car-param-title-size);
-        }
+    &__title {
+        margin: 0;
+        color: vars.$car-spec-title-color;
+        font-size: clamp(18px, 1.3vw, vars.$car-spec-title-size);
+    }
 
-        &-value {
-            margin: 0;
-            font-size: vars.$car-param-value-size;
-        }
+    &__value {
+        margin: 0;
+        font-size: vars.$car-spec-value-size;
     }
 }
