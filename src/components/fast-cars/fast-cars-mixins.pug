@@ -66,6 +66,7 @@ mixin createTable(carTable)
                     +createTableRow(car)
 
 mixin createTableRow(car)
-    tr.carTable__row
-        each value in Object.values(car)
-            td.carTable__cell= value
+    if car.type !== "Гиперкар"
+        tr.carTable__row
+            each value in Object.values(car)
+                td.carTable__cell= value

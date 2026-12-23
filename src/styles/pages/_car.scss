@@ -63,8 +63,13 @@
         font-size: clamp(18px, 1.3vw, vars.$car-spec-title-size);
     }
 
+    &__sub-title {
+        font-size: 35px;
+    }
+
     &__value {
         margin: 0;
         font-size: vars.$car-spec-value-size;
     }
 }
+

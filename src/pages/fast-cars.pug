@@ -4,6 +4,9 @@ block nav
     nav.menu
         +createMenu(pages, 2)
 
+block test 
+    a(href=`${pages[2].link}`) Главная->#{pages[2].title}
+
 block content
     include ../components/fast-cars/fast-cars-data.pug
     include ../components/fast-cars/fast-cars-mixins.pug

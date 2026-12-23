@@ -4,6 +4,9 @@ block nav
     nav.menu
         +createMenu(pages, 1)
 
+block test 
+    a(href=`${pages[1].link}`) Главная->#{pages[1].title}
+
 block content
     include ../components/car/car-data.pug
     include ../components/car/car-mixins.pug

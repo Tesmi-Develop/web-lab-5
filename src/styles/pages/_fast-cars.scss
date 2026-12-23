@@ -34,8 +34,13 @@
     background-color: vars.$catalog-submit-bg;
 }
 
+%catalog-test {
+    background-color: #811b1b;
+}
+
 .chart {
     @extend %catalog-card;
+    @extend %catalog-test;
 
     &__title {
         @extend %catalog-title;
